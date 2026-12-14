@@ -1,0 +1,27 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const emDomain = "wj0.xyz";
+    const emUser = "joh";
+    const emUserP = "datenschutz";
+    const plainMail = `${emUser}@${emDomain}`;
+    const plainMailP = `${emUserP}@${emDomain}`;
+
+    // Ersetzt den Text für die Standard-Mail
+    document.querySelectorAll('.mail-placeholder-text').forEach(el => {
+      el.textContent = plainMail;
+    });
+
+    // Ersetzt den Text für die Datenschutz-Mail
+    document.querySelectorAll('.privacy-mail-placeholder-text').forEach(el => {
+      el.textContent = plainMailP;
+    });
+
+    // Macht Links klickbar
+    document.querySelectorAll('.privacy-action-mail-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => { 
+        e.preventDefault(); // Verhindert Standardverhalten
+        window.location.href = `mailto:${plainMailP}`; 
+      });
+    });
+  });
+</script>
